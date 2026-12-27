@@ -75,6 +75,12 @@ try { BotArena.importDuelLogJson(json.replace('"totalA": ' + d1.totalA, '"totalA
 catch { tamperRejected = true; }
 check('import rejects tampered log (hash mismatch)', tamperRejected);
 
+// replay reasons explain every order (iteration 2)
+check('every row has a win/lose reason', d1.rows.every(r => r.reason && r.reason.length > 10));
+check('reason names out-of-capacity when it happens',
+  d1.rows.some(r => r.reason.includes('out of capacity')));
+check('taktik v2 beats v1 head-to-head on compare seeds', cmp.diff > 0);
+
 // strength metric (reported, used for iteration): taktik avg score vs field, 30 seeds
 let taktikScore = 0, taktikWins = 0, games = 0;
 for (const opp of BotArena.BOTS.filter(b => b.id !== 'taktik'))

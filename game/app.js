@@ -157,4 +157,4 @@ $('importBtn').onclick = function () {
   } catch (e) { $('devMsg').textContent = '✗ Import rejected: ' + e.message; }
 };
 
-newDuel(); step = 18; renderArena(); loadReplay(null); renderLeaderboard(); renderCompare();
+newDuel(); step = 22; renderArena(); loadReplay(null); renderLeaderboard(); renderCompare();

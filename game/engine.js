@@ -89,9 +89,14 @@ var BotArena = (function () {
         bids[seat] = isValidBid(raw, o.size, o.ceiling, cap[seat]) ? raw : null; // invalid = pass
       }
       var winner = -1, reason;
-      if (bids[0] === null && bids[1] === null) reason = 'no valid bid — order goes to nobody';
-      else if (bids[1] === null) { winner = 0; reason = bots[1].name + ' passed/invalid, ' + bots[0].name + ' wins unopposed'; }
-      else if (bids[0] === null) { winner = 1; reason = bots[0].name + ' passed/invalid, ' + bots[1].name + ' wins unopposed'; }
+      var whyPass = function (seat) {
+        return cap[seat] < o.size ? bots[seat].name + ' is out of capacity (' + cap[seat] + ' left, needs ' + o.size + ')'
+          : o.ceiling <= cost ? bots[seat].name + ' cannot bid: ceiling ' + o.ceiling + ' is not above cost ' + cost
+          : bots[seat].name + ' passed (saving capacity)';
+      };
+      if (bids[0] === null && bids[1] === null) reason = 'no valid bid — order goes to nobody (' + whyPass(0) + '; ' + whyPass(1) + ')';
+      else if (bids[1] === null) { winner = 0; reason = whyPass(1) + ' — ' + bots[0].name + ' wins unopposed, earns bid − cost = ' + (bids[0] - cost); }
+      else if (bids[0] === null) { winner = 1; reason = whyPass(0) + ' — ' + bots[1].name + ' wins unopposed, earns bid − cost = ' + (bids[1] - cost); }
       else if (bids[0] < bids[1]) { winner = 0; reason = 'lowest bid wins: ' + bids[0] + ' < ' + bids[1]; }
       else if (bids[1] < bids[0]) { winner = 1; reason = 'lowest bid wins: ' + bids[1] + ' < ' + bids[0]; }
       else { winner = SEAT_PRIORITY - 1; reason = 'equal bids ' + bids[0] + ' — fixed seat priority: seat ' + SEAT_PRIORITY + ' wins'; }

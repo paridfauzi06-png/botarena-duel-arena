@@ -86,7 +86,10 @@ input[type=range]{width:100%;accent-color:#ffd60a;height:36px}
  <div class="col"><label>Seed base</label><input id="cSeed" value="compare-7" size="12"></div>
  <button class="btn big" id="runCompare">Compare versions</button>
  <div class="small">X and Y face the same 3 opponents on the same seeds.</div></div>
- <div id="compareOut"></div></div></section>
+ <div id="compareOut"></div>
+ <p class="rules" style="border-top:3px solid #2b3770;padding-top:14px"><b>Developer:</b>
+ a bot is <code>botBid(state) → bid | null</code> — see the Developer tab for the interface,
+ plus <b>JSON export / import</b> of a full duel log with hash verification.</p></div></section>
 <section id="dev"><div class="card">
  <h2 style="font-size:36px;margin:4px 0">Developer: the bot interface</h2>
  <p class="rules">A bot is a JavaScript function <b>botBid(state) → integer bid | null</b> (null = pass).
