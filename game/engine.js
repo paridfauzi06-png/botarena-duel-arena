@@ -50,7 +50,16 @@ var BotArena = (function () {
     return clampBid(Math.min(s.ceiling, s.cost + Math.ceil(2.2 * s.size)), s);
   }
   function taktikV1Bid(s) { return clampBid(s.cost + 2, s); } // old version: flat +2
-  function taktikBid(s) { return clampBid(s.cost + 2, s); } // v2 placeholder, improved in iteration 1
+  function taktikBid(s) { // v2: adapts to capacity + orders left.
+    // Insight: profit per win is bid-cost, but capacity (24) is the scarce
+    // resource vs 30 orders. Early low bids earn ~1-2 and burn capacity;
+    // a conserved bot can bid the ceiling late, when the opponent is often
+    // out of capacity or passing, and earn ceiling-cost per order.
+    if (s.capacityLeft < s.size || s.ceiling <= s.cost) return null;
+    if (s.ordersLeft <= 12) return clampBid(s.ceiling, s); // harvest phase
+    if (s.ceiling - s.cost >= 12 && s.size <= 2) return clampBid(s.ceiling, s); // snatch fat small order
+    return null; // conserve capacity while orders are plentiful
+  }
   function zufallFixBid(s) { // seeded pseudo-random, deterministic per seed
     if (s.random() < 0.15) return null;
     var lo = s.cost + 1; if (lo > s.ceiling) return null;
